@@ -15,6 +15,10 @@
  */
 
 import { I18nEngine, type Locale } from '@yyc3/i18n-core/browser';
+// 类型对齐：@yyc3/i18n-react 的 I18nProvider 以 @yyc3/i18n-core(root) 的 I18nEngine 类型为准；
+// 运行时仍用 /browser 子路径（root 入口依赖 timers/promises + crypto，浏览器不可用），仅做类型 cast
+// 以消除 dual-package 的 I18nEngine 类型身份冲突（TS2322）。
+import type { I18nEngine as RootI18nEngine } from '@yyc3/i18n-core';
 import { en as enTranslations } from './locales/en';
 import { zhCN } from './locales/zh-CN';
 
@@ -52,7 +56,7 @@ if (typeof window !== 'undefined') {
 export const i18nEngine = new I18nEngine({
   locale: 'zh-CN',
   fallbackLocale: 'en',
-});
+}) as unknown as RootI18nEngine;
 
 // Register the project-specific translation maps. `registerTranslation`
 // REPLACES the whole map for a locale, so our maps stay self-contained — they
